@@ -34,9 +34,7 @@ def heavy():
 
 @app.route("/crash", methods=["POST"])
 def crash():
-    print("Команда /crash! Завершение процесса...")
-    for i in range(1, 25000):
-        _ = math.factorial(i % 500)
+    print("Команда /crash! Завершение процесса...", flush=True)
     os._exit(1)
 
 
