@@ -1,0 +1,6 @@
+services:
+ petapp:
+  build: .
+  ports:
+    - "6000:5000"
+  restart: always
