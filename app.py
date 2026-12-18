@@ -12,7 +12,7 @@ def index():
     return (
         jsonify(
             {
-                "status": "alive",
+                "status": "alive for sure",
                 "hostname": socket.gethostname(),
                 "engine": "pure-python",
             }
