@@ -1,11 +1,12 @@
 from flask import Flask, jsonify
+from prometheus_flask_exporter import PrometheusMetrics
 import socket
 import os
 import time
 import math
 
 app = Flask(__name__)
-
+metrics = PrometheusMetrics(app)
 
 @app.route("/", methods=["GET"])
 def index():
@@ -34,7 +35,7 @@ def heavy():
 
 @app.route("/crash", methods=["POST"])
 def crash():
-    print("Команда /crash! Завершение процесса...", flush=True)
+    print("Команда /crash! Завершение работы...", flush=True)
     os._exit(1)
 
 
