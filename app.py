@@ -4,6 +4,7 @@ import socket
 import os
 import time
 import math
+import threading
 
 app = Flask(__name__)
 metrics = PrometheusMetrics(app)
@@ -36,7 +37,8 @@ def heavy():
 @app.route("/crash", methods=["POST"])
 def crash():
     print("Команда /crash! Завершение работы...", flush=True)
-    os._exit(1)
+    threading.Timer(0.5, lambda: os._exit(1)).start()
+    return jsonify({"status": "crushing in 0.5 sec"}), 200
 
 
 if __name__ == "__main__":
